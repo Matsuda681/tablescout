@@ -14,9 +14,9 @@ The Chrome Web Store API **cannot create a new store item**. You must create the
    - Upload `dist/tablescout-v1.0.0.zip`.
    - Complete the listing with `PUBLISH_READY.md` and `store-assets/`.
    - Submit it for review.
-3. Collect two identifiers:
-   - **Publisher ID** — shown in the Developer Dashboard publisher account/settings area. It is the long identifier used in `publishers/{publisherId}`.
-   - **Item ID** — the 32-character extension ID displayed on the item's dashboard page (also the `chrome-extension://<id>` ID once installed).
+3. Collect two identifiers (already recorded for this listing):
+   - **Publisher ID** — `0afc7900-5a77-4ea0-b1f2-8ae2cc643980`
+   - **Item ID** — `jpjkhppfkghdmfdgoinigbjdnnbfnled` (also the extension ID once installed)
 4. Keep the item in the same publisher account that owns the OAuth credentials.
 
 ---

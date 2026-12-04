@@ -36,6 +36,10 @@ const PRODUCT_DESCRIPTION =
   "Unlimited auto-pagination and real .xlsx exports for TableScout. One-time payment, lifetime license, activate on up to 3 devices.";
 const CHECKOUT_LABEL = "TableScout Pro Checkout";
 const PRICE_AMOUNT = 2400;
+const ORG_SCOPED_TOKEN = TOKEN.startsWith("polar_oat_");
+const ORG_BODY = (organizationId) => (ORG_SCOPED_TOKEN ? {} : { organization_id: organizationId });
+const ORG_QUERY = (organizationId) =>
+  ORG_SCOPED_TOKEN ? "" : `&organization_id=${encodeURIComponent(organizationId)}`;
 
 class PolarError extends Error {
   constructor(message, status, body) {
@@ -114,7 +118,7 @@ async function resolveOrganization() {
 }
 
 async function findBenefit(organizationId) {
-  const response = await api(`/v1/benefits/?limit=100&organization_id=${encodeURIComponent(organizationId)}`);
+  const response = await api(`/v1/benefits/?limit=100${ORG_QUERY(organizationId)}`);
   return (
     response.items?.find(
       (item) => item.type === "license_keys" && item.description === BENEFIT_DESCRIPTION && !item.is_deleted
@@ -126,7 +130,7 @@ async function createBenefit(organizationId) {
   const payload = {
     type: "license_keys",
     description: BENEFIT_DESCRIPTION,
-    organization_id: organizationId,
+    ...ORG_BODY(organizationId),
     properties: {
       prefix: "TSCOUT",
       activations: {
@@ -144,7 +148,7 @@ async function createBenefit(organizationId) {
 }
 
 async function findProduct(organizationId) {
-  const response = await api(`/v1/products/?limit=100&organization_id=${encodeURIComponent(organizationId)}`);
+  const response = await api(`/v1/products/?limit=100${ORG_QUERY(organizationId)}`);
   return response.items?.find((item) => item.name === PRODUCT_NAME && !item.is_archived) || null;
 }
 
@@ -152,7 +156,7 @@ async function createProduct(organizationId) {
   const payload = {
     name: PRODUCT_NAME,
     description: PRODUCT_DESCRIPTION,
-    organization_id: organizationId,
+    ...ORG_BODY(organizationId),
     visibility: "public",
     recurring_interval: null,
     prices: [
@@ -191,9 +195,7 @@ async function attachBenefit(productId, benefitId) {
 
 async function findCheckoutLink(organizationId, productId) {
   const response = await api(
-    `/v1/checkout-links/?limit=100&organization_id=${encodeURIComponent(organizationId)}&product_id=${encodeURIComponent(
-      productId
-    )}`
+    `/v1/checkout-links/?limit=100${ORG_QUERY(organizationId)}&product_id=${encodeURIComponent(productId)}`
   );
   return response.items?.find((item) => item.label === CHECKOUT_LABEL && item.url) || null;
 }

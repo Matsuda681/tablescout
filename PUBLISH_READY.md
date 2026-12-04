@@ -1,6 +1,18 @@
 # Chrome Web Store Submission Pack — TableScout 1.0.0
 
-Status: **code, assets, ZIP and tests are complete.** Two external-credential steps remain before the listing can go live: Polar.sh values (`POLAR_ACCESS_TOKEN`) and a Chrome Web Store developer account/item. Everything needed to submit is below.
+Status: **Item created in the Chrome Web Store dashboard as a draft. Polar.sh product, TSCOUT license benefit, and live checkout link are configured.** Only the publisher contact-email verification remains before the "Submit for review" button can be used.
+
+```text
+Chrome Web Store Publisher ID: 0afc7900-5a77-4ea0-b1f2-8ae2cc643980
+Chrome Web Store Item ID:      jpjkhppfkghdmfdgoinigbjdnnbfnled
+Polar organization:            TableScout (tablescout)
+Polar product:                 466e4d7d-41f0-45dc-b299-e95b0a04eeed — TableScout Pro (Lifetime), $24
+Polar license benefit:         3f5a7ff6-d612-4842-8cf7-65d0b8ad2a6c — prefix TSCOUT, 3 activations
+Live checkout:                 https://buy.polar.sh/polar_cl_fpJAzW8nmC9wpyYUKpqzRptEgDoVTPPeCCteV0uYDT8
+Customer portal:               https://polar.sh/tablescout/portal
+```
+
+Everything needed to finish the submission is below.
 
 ---
 
@@ -56,7 +68,7 @@ Support: https://github.com/Matsuda681/tablescout/issues
 ### Category and metadata
 | Field | Value |
 |---|---|
-| Category | Productivity |
+| Category | Tools |
 | Secondary category | Developer Tools (optional) |
 | Language | English (United States) |
 | Homepage | https://matsuda681.github.io/tablescout/ |
@@ -184,13 +196,12 @@ python -c "import zipfile; z=zipfile.ZipFile('dist/tablescout-v1.0.0.zip'); prin
 
 ## 7. Submission blockers (external, one step each)
 
-| Blocker | Why it is needed | Resume command |
+| Blocker | Why it is needed | Resume step |
 |---|---|---|
-| `POLAR_ACCESS_TOKEN` missing | Creates the real $24 product, TSCOUT license benefit, and checkout link; writes public values to `extension/config.js`. | Set the env var in your own shell, then `npm run polar:setup` (add `POLAR_SANDBOX=true` for sandbox). |
-| Chrome Web Store developer login + $5 registration | The API cannot create a brand-new store item. Sign in to the Developer Dashboard, create the TableScout item, and complete the listing once. | Log in at https://chrome.google.com/webstore/devconsole |
-| Publisher ID + Item ID | Needed only for future automated updates via `.github/workflows/release.yml`. | After the first item is created, add `CHROME_PUBLISHER_ID` and `CHROME_ITEM_ID` (plus OAuth secrets) per `AUTO_UPDATE_SETUP.md`. |
+| Publisher contact email is unverified | The dashboard requires a verified, public contact address before "Submit for review" is enabled. A verification email was sent to `ymatsu678@gmail.com`. | Open the email from Chrome Web Store, click the verification link, then reply "verified". |
+| Chrome Web Store API OAuth secrets | Needed only for fully automated future releases via `.github/workflows/release.yml`. The item and publisher IDs are already known. | Create OAuth credentials/refresh token per `AUTO_UPDATE_SETUP.md`, then add the five GitHub secrets. |
 
-Until the Polar token is supplied, `extension/config.js` contains visible `YOUR_...` placeholders and the Pro checkout/portal links are intentionally inactive. Do not submit the store listing in that state if you want reviewers to complete a live purchase; the 3 free Pro runs are still fully testable.
+The item itself is a draft with all listing copy, images, privacy answers, distribution settings, and reviewer instructions filled in. `extension/config.js` contains the live public Polar values; the checkout link returns HTTP 200. The initial submission still must be clicked manually after email verification.
 
 ---
 
