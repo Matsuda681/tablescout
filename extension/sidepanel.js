@@ -1056,6 +1056,12 @@ async function init() {
   }
 
   silentValidation();
+  setInterval(() => {
+    if (state.license?.key) silentValidation();
+  }, 60 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.license?.key) silentValidation();
+  });
 }
 
 init().catch((error) => {
