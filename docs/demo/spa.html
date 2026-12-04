@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TableScout demo — SPA pagination</title><style>
+:root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#0f766e;--soft:#ecfdf5}
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafc;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}
+.nav{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:850;letter-spacing:-.03em;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo span{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#14b8a6,#7c3aed)}
+.nav nav{display:flex;gap:16px;font-size:12px}
+.nav nav a{color:var(--muted);text-decoration:none}
+.nav nav a:hover{color:var(--brand)}
+.hero{padding:34px 0 20px}
+.eyebrow{font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+h1{margin:6px 0 8px;font-size:32px;line-height:1.1;letter-spacing:-.04em}
+.sub{max-width:680px;color:var(--muted);font-size:13px;margin:0}
+.notice{margin:16px 0 0;padding:10px 13px;border:1px solid #b7ead9;border-radius:10px;background:var(--soft);color:#065f46;font-size:12px}
+h2{font-size:17px;margin:24px 0 8px;letter-spacing:-.02em}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:#f1f5f9;color:#475569;text-align:left;text-transform:uppercase;font-size:10px;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;font-size:13px}
+tr:last-child td{border-bottom:0}
+td a{color:var(--brand);font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+article h3{margin:0 0 5px;font-size:14px}
+article h3 a{color:var(--ink);text-decoration:none}
+article p{margin:0 0 8px;color:var(--muted);font-size:11px;min-height:30px}
+.price{font-weight:850;font-size:15px}
+article .more{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:var(--brand);text-decoration:none}
+.pager{display:flex;align-items:center;justify-content:space-between;margin:18px 0 36px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:12px;color:var(--muted)}
+.next{padding:8px 13px;border-radius:8px;background:var(--brand);color:#fff;font-weight:750;text-decoration:none;font-size:12px}
+.next.disabled{background:#cbd5e1;color:#64748b}
+.demo-foot{color:#94a3b8;font-size:11px;padding:0 0 34px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.nav nav{display:none}h1{font-size:26px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="../index.html"><span></span>TableScout</a><nav><a href="../index.html">Product</a><a href="./page1.html">Demo catalog</a><a href="./spa.html">SPA demo</a></nav></div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Public demo · SPA pagination</div>
+    <h1>Live inventory, updated in place.</h1>
+    <p class="sub">This page never reloads. The button below replaces table rows using JavaScript, so TableScout must detect the DOM update and merge the new rows.</p>
+    <p class="notice">Scan this page, select the table, then start a 3-page crawl. The URL must stay on spa.html while 12 rows are collected.</p>
+  </div>
+  <h2>Live catalog table</h2>
+  <table id="catalog-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Details</th></tr></thead><tbody id="spa-body"><tr><td><a href="#" onclick="return false">Aurora Desk Lamp</a></td><td>Lighting</td><td>$49.00</td><td>24 in stock</td><td><a href="#" onclick="return false">View</a></td></tr><tr><td><a href="#" onclick="return false">Nimbus Wireless Headphones</a></td><td>Audio</td><td>$129.00</td><td>8 in stock</td><td><a href="#" onclick="return false">View</a></td></tr><tr><td><a href="#" onclick="return false">Terra Ceramic Planter</a></td><td>Home</td><td>$32.50</td><td>41 in stock</td><td><a href="#" onclick="return false">View</a></td></tr><tr><td><a href="#" onclick="return false">Drift Canvas Backpack</a></td><td>Bags</td><td>$78.00</td><td>16 in stock</td><td><a href="#" onclick="return false">View</a></td></tr></tbody></table>
+  <div class="pager"><span id="spa-status">Batch 1 of 3</span><button id="next-page" class="next" style="border:0;font:inherit;cursor:pointer">Load next inventory ›</button></div>
+  <p class="demo-foot">Demo data only. No network requests are made by the demo page. © 2026 TableScout.</p>
+  <script>
+  (() => {
+    const batches = [[["Aurora Desk Lamp","Lighting","$49.00","24"],["Nimbus Wireless Headphones","Audio","$129.00","8"],["Terra Ceramic Planter","Home","$32.50","41"],["Drift Canvas Backpack","Bags","$78.00","16"]],[["Solstice Wall Clock","Home","$64.00","12"],["Pebble Bluetooth Speaker","Audio","$89.00","5"],["Fern Linen Throw","Home","$54.00","30"],["Atlas Travel Mug","Kitchen","$28.00","62"]],[["Orbit Monitor Stand","Office","$119.00","7"],["Cove Desk Organizer","Office","$39.00","22"],["Lumen LED Strip","Lighting","$26.00","55"],["Harbor Notebook Set","Stationery","$18.50","88"]]];
+    let batch = 0;
+    const body = document.getElementById("spa-body");
+    const status = document.getElementById("spa-status");
+    const button = document.getElementById("next-page");
+    const row = (item) => '<tr><td><a href="#" onclick="return false">' + item[0] + '</a></td><td>' + item[1] + '</td><td>' + item[2] + '</td><td>' + item[3] + ' in stock</td><td><a href="#" onclick="return false">View</a></td></tr>';
+    function render() {
+      body.innerHTML = batches[batch].map(row).join("");
+      status.textContent = "Batch " + (batch + 1) + " of 3";
+      if (batch >= 2) { button.disabled = true; button.classList.add("disabled"); button.textContent = "End of inventory"; }
+    }
+    button.addEventListener("click", () => { if (batch < 2) { batch += 1; render(); } });
+    window.__tablescoutSpaBatch = () => batch;
+    render();
+  })();
+  </script>
+</main>
+</body></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — TableScout</title>
+  <meta name="description" content="TableScout privacy policy: local-only page processing, no analytics, and Polar.sh only for optional license activation.">
+  <style>
+    :root { color-scheme: light; --ink:#0f172a; --muted:#52637a; --line:#dfe7f1; --brand:#0f766e; --soft:#ecfdf5; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f8fafc; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.65; font-size:16px; }
+    .wrap { width:min(840px, calc(100% - 40px)); margin:0 auto; }
+    header { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:5; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:-.03em; }
+    .brand img { width:30px; height:30px; border-radius:8px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:18px; }
+    nav a:hover { color:var(--brand); }
+    main { padding:44px 0 60px; }
+    h1 { font-size:40px; letter-spacing:-.045em; line-height:1.1; margin:0 0 8px; }
+    .updated { color:var(--muted); font-size:13px; margin-bottom:26px; }
+    .summary { padding:18px 20px; border:1px solid #b7ead9; border-radius:14px; background:var(--soft); margin:0 0 28px; }
+    .summary strong { color:#065f46; }
+    h2 { font-size:20px; letter-spacing:-.02em; margin:34px 0 8px; }
+    h3 { font-size:15px; margin:20px 0 4px; }
+    p, li { color:#334155; }
+    ul { padding-left:22px; }
+    li { margin:5px 0; }
+    a { color:var(--brand); }
+    code { padding:2px 5px; border:1px solid var(--line); border-radius:5px; background:#fff; font-size:13px; }
+    .card { padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:#fff; margin:14px 0; }
+    footer { padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:var(--muted); }
+    @media (max-width:600px) { h1 { font-size:32px; } nav a:first-child { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><img src="./assets/icon128.png" alt="">TableScout</a>
+      <nav>
+        <a href="./index.html">Product</a>
+        <a href="./privacy-policy.html" aria-current="page">Privacy</a>
+        <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective date: December 4, 2026 · Last updated: December 4, 2026</p>
+
+    <div class="summary">
+      <strong>Short version:</strong> TableScout processes the page you choose entirely in your browser. It has no analytics, no advertising, no accounts, and no server that receives your page data. The only optional network calls are license activation, validation, and deactivation with Polar.sh — and only if you enter a license key.
+    </div>
+
+    <h2>1. Who we are</h2>
+    <p>TableScout is a Chrome browser extension that detects tables and repeating lists on web pages, lets you preview and clean the extracted data, and exports it to CSV, JSON, Markdown, TSV, or Excel. This policy explains what the extension does with information. “We”, “us”, and “our” refer to the independent TableScout developer.</p>
+
+    <h2>2. Page content and extracted data</h2>
+    <p>When you click <em>Scan page</em>, TableScout reads the content of the active tab to find tables and repeating card/list structures. This processing happens locally in your browser using the extension's own JavaScript. Page content, extracted rows, column names, links, and image URLs are:</p>
+    <ul>
+      <li>kept in your browser's local extension storage, and</li>
+      <li>written to a file only when you explicitly choose an export action.</li>
+    </ul>
+    <p>We do not operate a server that receives page content. The extension makes no requests containing page content, browsing history, form values, or the URL of the page you scanned. There is no analytics, telemetry, crash reporting, session replay, advertising, or tracking pixel in TableScout.</p>
+
+    <h2>3. Permissions and why they are needed</h2>
+    <div class="card">
+      <h3>Active tab</h3>
+      <p>Lets TableScout read the page you are looking at when you invoke the extension. It is granted only after you click the TableScout toolbar icon and only for that tab.</p>
+      <h3>Scripting</h3>
+      <p>Injects the local detection and navigation script into the selected page, including after a pagination click reloads the page. No remote code is loaded or executed.</p>
+      <h3>Storage</h3>
+      <p>Keeps your scan results, crawl state, preferences, trial count, and (if you choose to activate Pro) your license key on this device.</p>
+      <h3>Side panel</h3>
+      <p>Displays the TableScout interface next to the page you are working with.</p>
+      <h3>Host permission for api.polar.sh</h3>
+      <p>Used only for optional license key activation, 24-hour validation, and deactivation. It is not used to read web pages.</p>
+    </div>
+
+    <h2>4. License keys and Polar.sh</h2>
+    <p>TableScout Pro is a one-time purchase processed by <a href="https://polar.sh" target="_blank" rel="noopener">Polar.sh</a>. When you buy Pro, checkout and payment details are handled by Polar.sh and its payment processor (Stripe). TableScout does not see or store your card number.</p>
+    <p>If you activate a license key in the extension, TableScout sends the following to the Polar public Customer Portal API at <code>api.polar.sh</code>:</p>
+    <ul>
+      <li>your license key,</li>
+      <li>the TableScout Polar organization ID, and</li>
+      <li>a device label such as “TableScout on Windows” for the activation slot.</li>
+    </ul>
+    <p>This information is used solely to activate, validate, or deactivate the license on this device. Validation runs silently at most once every 24 hours. If validation temporarily fails, Pro remains available for a 7-day offline grace period based on the last successful validation. The license key is stored locally in Chrome extension storage, never in source code or a GitHub repository. Polar's handling of data is described in the <a href="https://polar.sh/legal/privacy" target="_blank" rel="noopener">Polar privacy policy</a>.</p>
+    <p>You can release your activation at any time with <em>Deactivate this device</em> in the extension, or through the Polar Customer Portal. Uninstalling the extension removes the locally stored key but may not release the activation slot by itself.</p>
+
+    <h2>5. Free trial</h2>
+    <p>TableScout includes three free Pro runs (auto-pagination or Excel export). The remaining count is stored locally. It is not tied to an account, fingerprint, or remote identifier, and we do not receive it.</p>
+
+    <h2>6. Data sharing and sale</h2>
+    <p>We do not sell, rent, trade, or share personal information. TableScout does not transfer page data to third parties. The only third-party service used by the extension is Polar.sh for optional license operations, as described above. We may disclose information if required by law, but we have no server-side store of user page data to disclose.</p>
+
+    <h2>7. Chrome Web Store Limited Use</h2>
+    <p>TableScout's use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Page content is used only to provide the user-facing extraction and export features. It is not used for advertising, profiling, creditworthiness, or sale, and it is not transferred except as necessary to provide the license feature described above.</p>
+
+    <h2>8. Retention and deletion</h2>
+    <ul>
+      <li><strong>Page data and settings:</strong> stored locally until you clear the extension's data or uninstall it.</li>
+      <li><strong>Trial count:</strong> stored locally with the extension and removed on uninstall.</li>
+      <li><strong>License key:</strong> stored locally until you deactivate or uninstall. Deactivation also releases the device slot with Polar.</li>
+      <li><strong>Files you export:</strong> saved wherever you choose on your computer; TableScout does not keep a copy.</li>
+    </ul>
+    <p>You can remove all local TableScout data by opening <code>chrome://extensions</code>, selecting TableScout, and choosing <em>Remove</em>. To release a device activation first, use <em>Deactivate this device</em>.</p>
+
+    <h2>9. Security</h2>
+    <p>TableScout uses Manifest V3, a strict extension content security policy that allows only locally packaged scripts, and no remote code, eval, or inline scripts. License communication uses HTTPS. No method of transmission or storage is completely secure, but the extension is designed to minimize data exposure by keeping page processing local.</p>
+
+    <h2>10. Children</h2>
+    <p>TableScout is a general productivity tool and is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+
+    <h2>11. Changes to this policy</h2>
+    <p>If the extension's data practices change, we will update this page and its effective date before the change ships. Material changes will also be noted in the extension's release notes.</p>
+
+    <h2>12. Contact</h2>
+    <p>Questions about privacy or data handling? Open an issue at <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">github.com/Matsuda681/tablescout/issues</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 TableScout. Made for people who hate copy-pasting tables.</span>
+      <span><a href="./index.html">Product</a> · <a href="./privacy-policy.html">Privacy</a> · <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

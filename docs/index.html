@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TableScout — Any table. Every page. One click.</title>
+  <meta name="description" content="TableScout is a Chrome extension that extracts web tables and repeating lists, auto-paginates across pages, and exports clean CSV, JSON, Markdown, TSV or Excel files. Local-only processing.">
+  <meta property="og:title" content="TableScout — Any table. Every page. One click.">
+  <meta property="og:description" content="Point, click, and extract any web table or repeating list. Auto-paginate, clean, and export to CSV, JSON, Markdown, or Excel.">
+  <meta property="og:image" content="https://matsuda681.github.io/tablescout/assets/screenshot-1.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://matsuda681.github.io/tablescout/">
+  <link rel="icon" href="./assets/icon128.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#050d18; --bg2:#081426; --card:#0d1c30; --line:#1d3452; --line2:#294663;
+      --text:#eaf2fc; --soft:#a6b8cd; --dim:#7288a3; --teal:#2dd4bf; --violet:#a78bfa; --amber:#fbbf24;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      line-height:1.6; font-size:16px; -webkit-font-smoothing:antialiased;
+      background-image:
+        radial-gradient(900px 500px at 90% -10%, rgba(45,212,191,.11), transparent 65%),
+        radial-gradient(800px 460px at -10% 14%, rgba(139,92,246,.13), transparent 66%),
+        linear-gradient(rgba(148,163,184,.028) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(148,163,184,.028) 1px,transparent 1px);
+      background-size:auto,auto,48px 48px,48px 48px;
+    }
+    a { color:var(--teal); }
+    .wrap { width:min(1180px, calc(100% - 48px)); margin:0 auto; }
+    header.site { position:sticky; top:0; z-index:20; border-bottom:1px solid rgba(29,52,82,.8); background:rgba(5,13,24,.86); backdrop-filter:blur(14px); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; height:68px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800; letter-spacing:-.03em; font-size:18px; }
+    .brand img { width:32px; height:32px; border-radius:9px; }
+    nav.links { display:flex; align-items:center; gap:24px; }
+    nav.links a { color:var(--soft); text-decoration:none; font-size:13.5px; font-weight:600; }
+    nav.links a:hover { color:var(--text); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:11px 20px; border:1px solid transparent; border-radius:11px; font-size:14px; font-weight:750; text-decoration:none; cursor:pointer; transition:filter .15s ease, background .15s ease; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn-primary { background:linear-gradient(180deg,#2dd4bf,#14b8a6); color:#04211d; box-shadow:0 10px 30px rgba(20,184,166,.22); }
+    .btn-secondary { border-color:var(--line2); background:rgba(255,255,255,.04); color:var(--text); }
+    .btn-small { min-height:36px; padding:7px 13px; font-size:12.5px; border-radius:8px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:7px; padding:5px 11px; border:1px solid rgba(45,212,191,.28); border-radius:999px; background:rgba(45,212,191,.08); color:var(--teal); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .eyebrow i { width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 10px var(--teal); }
+    .hero { display:grid; grid-template-columns:1.02fr .98fr; gap:52px; align-items:center; padding:78px 0 50px; }
+    .hero h1 { margin:18px 0 14px; font-size:clamp(44px,5.4vw,72px); line-height:.98; letter-spacing:-.055em; font-weight:850; }
+    .hero h1 em { font-style:normal; color:var(--teal); }
+    .hero p.lead { margin:0 0 24px; max-width:540px; color:var(--soft); font-size:16.5px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .note { margin-top:13px; color:var(--dim); font-size:11.5px; }
+    .note b { color:var(--soft); }
+    .hero-art { position:relative; }
+    .hero-art img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:18px; box-shadow:0 32px 90px rgba(0,0,0,.5); }
+    .hero-art:before { content:""; position:absolute; inset:8% -5% -8% 12%; border-radius:24px; background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(139,92,246,.16)); filter:blur(34px); z-index:-1; }
+    .trust { display:flex; flex-wrap:wrap; gap:18px; padding:16px 0 0; border-top:1px solid rgba(29,52,82,.7); margin-top:30px; color:var(--dim); font-size:11.5px; }
+    .trust span { display:inline-flex; align-items:center; gap:6px; }
+    .trust span:before { content:"✓"; color:var(--teal); font-weight:900; }
+    section { padding:58px 0; }
+    .section-head { max-width:720px; margin-bottom:30px; }
+    .section-head h2 { margin:8px 0 8px; font-size:clamp(28px,3.5vw,42px); line-height:1.06; letter-spacing:-.045em; }
+    .section-head p { margin:0; color:var(--soft); font-size:14.5px; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .feature { padding:20px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,rgba(17,34,58,.6),rgba(13,28,48,.92)); }
+    .feature .ico { display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin-bottom:12px; border:1px solid rgba(45,212,191,.24); border-radius:9px; background:rgba(45,212,191,.09); color:var(--teal); font-size:16px; }
+    .feature h3 { margin:0 0 5px; font-size:15.5px; letter-spacing:-.015em; }
+    .feature p { margin:0; color:var(--dim); font-size:12.5px; line-height:1.55; }
+    .demo { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; padding:26px 0 54px; }
+    .demo.reverse .demo-copy { order:2; }
+    .demo.reverse .demo-art { order:1; }
+    .demo-copy .step { color:var(--teal); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .demo-copy h2 { margin:8px 0 9px; font-size:clamp(25px,3vw,34px); line-height:1.08; letter-spacing:-.04em; }
+    .demo-copy p { margin:0 0 14px; color:var(--soft); font-size:13.5px; }
+    .bullets { margin:0; padding:0; list-style:none; }
+    .bullets li { position:relative; margin:7px 0; padding-left:19px; color:var(--soft); font-size:12.5px; }
+    .bullets li:before { content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:900; }
+    .demo-art img { width:100%; height:auto; border:1px solid var(--line); border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.32); }
+    .pricing { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; align-items:stretch; }
+    .plan { display:flex; flex-direction:column; padding:26px; border:1px solid var(--line); border-radius:18px; background:rgba(13,28,48,.92); }
+    .plan.pro { border-color:rgba(167,139,250,.4); background:radial-gradient(400px 220px at 80% 0%,rgba(139,92,246,.16),transparent 70%),rgba(13,28,48,.96); box-shadow:0 24px 60px rgba(76,29,149,.16); }
+    .plan .plan-tag { align-self:flex-start; padding:3px 8px; border-radius:5px; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .free-tag { background:rgba(45,212,191,.1); color:var(--teal); }
+    .pro-tag { background:rgba(167,139,250,.14); color:var(--violet); }
+    .plan h3 { margin:12px 0 2px; font-size:21px; letter-spacing:-.03em; }
+    .price { font-size:38px; line-height:1; letter-spacing:-.05em; font-weight:850; margin:8px 0 3px; }
+    .price span { font-size:12px; color:var(--dim); letter-spacing:0; font-weight:600; }
+    .plan .desc { color:var(--dim); font-size:12px; margin:0 0 16px; }
+    .plan ul { margin:0 0 20px; padding:0; list-style:none; flex:1; }
+    .plan li { position:relative; margin:7px 0; padding-left:18px; color:var(--soft); font-size:12.5px; }
+    .plan li:before { content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:900; }
+    .plan.pro li:before { color:var(--violet); }
+    .plan .btn { width:100%; }
+    .plan .tiny { margin-top:8px; text-align:center; color:var(--dim); font-size:10px; }
+    .faq { display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; }
+    details { border:1px solid var(--line); border-radius:11px; background:rgba(13,28,48,.7); overflow:hidden; }
+    summary { padding:14px 16px; cursor:pointer; font-size:13px; font-weight:700; }
+    summary:hover { color:var(--teal); }
+    details p { margin:0; padding:0 16px 15px; color:var(--dim); font-size:12.5px; }
+    .cta-band { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:34px 36px; border:1px solid rgba(45,212,191,.26); border-radius:18px; background:radial-gradient(600px 300px at 20% 0%,rgba(45,212,191,.17),transparent 65%),rgba(13,28,48,.92); margin-bottom:20px; }
+    .cta-band h2 { margin:0 0 4px; font-size:26px; letter-spacing:-.04em; }
+    .cta-band p { margin:0; color:var(--soft); font-size:12.5px; }
+    footer.site { border-top:1px solid var(--line); padding:30px 0 42px; color:var(--dim); font-size:12px; }
+    .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; }
+    footer a { color:var(--soft); text-decoration:none; margin-left:16px; }
+    footer a:hover { color:var(--teal); }
+    .smallprint { margin-top:16px; max-width:850px; line-height:1.55; font-size:10.5px; color:#607792; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns:1fr; padding-top:50px; gap:36px; }
+      .hero h1 { font-size:clamp(42px,9vw,64px); }
+      .features { grid-template-columns:1fr 1fr; }
+      .demo { grid-template-columns:1fr; gap:20px; }
+      .demo.reverse .demo-copy, .demo.reverse .demo-art { order:initial; }
+      .pricing { grid-template-columns:1fr; }
+      .faq { grid-template-columns:1fr; }
+      .cta-band { flex-direction:column; align-items:flex-start; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width:calc(100% - 32px); }
+      nav.links a:not(.btn) { display:none; }
+      .features { grid-template-columns:1fr; }
+      section { padding:42px 0; }
+      .hero { padding-bottom:32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><img src="./assets/icon128.png" alt="">TableScout</a>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="./demo/page1.html">Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy-policy.html">Privacy</a>
+        <a class="btn btn-primary btn-small" id="nav-buy-link" href="#pricing">Get Pro — $24</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <span class="eyebrow"><i></i>Chrome extension · Manifest V3</span>
+          <h1 id="hero-heading">Any table.<br>Every page.<br><em>One click.</em></h1>
+          <p class="lead">TableScout finds the tables and repeating cards on a web page, turns them into a clean column preview, and follows <strong>Next</strong> or <strong>Load More</strong> to collect every row — without copy-paste.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-buy-link" href="#pricing">Get Pro — $24 lifetime</a>
+            <a class="btn btn-secondary" href="./demo/page1.html">Try the demo catalog</a>
+          </div>
+          <p class="note"><b>3 free Pro runs</b> · CSV, JSON, Markdown &amp; TSV export free forever · No account</p>
+          <div class="trust">
+            <span>Page data stays in your browser</span>
+            <span>No analytics or tracking</span>
+            <span>No remote code</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="./assets/screenshot-1.png" width="1280" height="800" alt="TableScout running beside a product table, highlighting detected data and showing a clean preview">
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <section id="features" aria-labelledby="features-heading">
+        <div class="section-head">
+          <div class="eyebrow"><i></i>Built for real-world pages</div>
+          <h2 id="features-heading">Stop copy-pasting. Start collecting.</h2>
+          <p>Generic heuristics detect real data structures without per-site rules. If it looks like a table or a repeated card group, TableScout can probably read it.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="ico">⌕</div>
+            <h3>Smart detection</h3>
+            <p>Finds native tables and list/card groups repeated three or more times. Every candidate is highlighted with row and column counts.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">▤</div>
+            <h3>Column-aware preview</h3>
+            <p>Text, link URLs and image URLs become separate columns. Toggle columns on or off, trim spaces, and deduplicate before exporting.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">↻</div>
+            <h3>Auto-pagination</h3>
+            <p>Follows Next, ›, », Load More and in-place SPA updates. Human-like 1.5–2.8 s delays and a max-page limit keep things predictable.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">⤓</div>
+            <h3>Five export formats</h3>
+            <p>CSV with UTF-8 BOM, JSON, Markdown, clipboard TSV — free. Pro adds a genuine .xlsx workbook built locally with no external libraries.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">✦</div>
+            <h3>Free trial, simple Pro</h3>
+            <p>Three free Pro runs, then a one-time $24 lifetime license for unlimited crawls and Excel exports. Activate on up to 3 devices.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">⛨</div>
+            <h3>Local by design</h3>
+            <p>No server receives your page data. The only optional network call is license activation and 24-hour validation with Polar.sh.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <section id="how" aria-labelledby="how-heading">
+        <div class="section-head">
+          <div class="eyebrow"><i></i>From page to file</div>
+          <h2 id="how-heading">Three clicks. Clean rows.</h2>
+          <p>No selectors to write, no scraping scripts, no terminal. Scan, choose, clean, export.</p>
+        </div>
+
+        <div class="demo">
+          <div class="demo-copy">
+            <div class="step">01 · Detect</div>
+            <h2>Scan and select</h2>
+            <p>Open the side panel and scan. TableScout outlines every table and repeating card group directly on the page. Click a highlight or a candidate card to see the data.</p>
+            <ul class="bullets">
+              <li>Native &lt;table&gt; plus generic list/card heuristics</li>
+              <li>Link and image URLs split into their own columns</li>
+              <li>Works on dashboards, catalogs, directories and reports</li>
+            </ul>
+          </div>
+          <div class="demo-art"><img src="./assets/screenshot-1.png" width="1280" height="800" alt="Detection highlights and preview"></div>
+        </div>
+
+        <div class="demo reverse">
+          <div class="demo-copy">
+            <div class="step">02 · Collect</div>
+            <h2>Let the bot turn the page</h2>
+            <p>Set a maximum page count and start the crawl. TableScout clicks the next control with a random delay, waits for full reloads or SPA DOM changes, and merges unique rows across every page.</p>
+            <ul class="bullets">
+              <li>Random 1.5–2.8 second delay between clicks</li>
+              <li>Emergency stop at any time</li>
+              <li>Duplicate rows removed during the merge</li>
+            </ul>
+          </div>
+          <div class="demo-art"><img src="./assets/screenshot-2.png" width="1280" height="800" alt="Auto-pagination collecting three pages"></div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-copy">
+            <div class="step">03 · Export</div>
+            <h2>Take the data where you need it</h2>
+            <p>Fine-tune columns and cleaning options, then export. CSV opens cleanly in Excel or Sheets. JSON is ready for code. Markdown and TSV cover docs and quick pastes.</p>
+            <ul class="bullets">
+              <li>Free forever: CSV, JSON, Markdown, TSV</li>
+              <li>Pro: real .xlsx with header styling and frozen header row</li>
+              <li>All generation happens on your device</li>
+            </ul>
+          </div>
+          <div class="demo-art"><img src="./assets/screenshot-3.png" width="1280" height="800" alt="Export options including CSV and Excel"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <section id="pricing" aria-labelledby="pricing-heading">
+        <div class="section-head">
+          <div class="eyebrow"><i></i>Simple pricing</div>
+          <h2 id="pricing-heading">Free to use. $24 to never stop.</h2>
+          <p>No subscription. No account. The free version is genuinely useful; Pro removes the limits on the two features that cost the most to build.</p>
+        </div>
+        <div class="pricing">
+          <article class="plan">
+            <span class="plan-tag free-tag">Free</span>
+            <h3>TableScout</h3>
+            <div class="price">$0</div>
+            <p class="desc">For quick one-page extractions.</p>
+            <ul>
+              <li>Unlimited scans of a single page</li>
+              <li>CSV, JSON, Markdown and TSV export</li>
+              <li>Column toggles, trim and deduplicate</li>
+              <li>3 free Pro runs (auto-pagination or Excel)</li>
+              <li>No account required</li>
+            </ul>
+            <a class="btn btn-secondary disabled" id="free-install-link" href="#pricing" aria-disabled="true">Chrome Web Store listing pending</a>
+            <p class="tiny">This page will update when review completes.</p>
+          </article>
+          <article class="plan pro">
+            <span class="plan-tag pro-tag">Pro · Lifetime</span>
+            <h3>TableScout Pro</h3>
+            <div class="price">$24 <span>one time · USD</span></div>
+            <p class="desc">Pay once. Keep it forever.</p>
+            <ul>
+              <li>Unlimited auto-pagination runs</li>
+              <li>Unlimited genuine .xlsx exports</li>
+              <li>Up to 3 device activations</li>
+              <li>Self-serve customer portal</li>
+              <li>All free features included</li>
+            </ul>
+            <a class="btn btn-primary" id="buy-link" href="#pricing">Get Pro — $24</a>
+            <p class="tiny">Secure checkout by Polar.sh · Card data never touches the extension.</p>
+          </article>
+        </div>
+        <p class="note" style="margin-top:14px">Already purchased? Open TableScout, go to <strong>License</strong>, and paste the key from your Polar receipt. You can deactivate a device at any time in the same panel or through the <a id="portal-link" href="https://polar.sh" target="_blank" rel="noopener">Customer Portal</a>.</p>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <section aria-labelledby="faq-heading">
+        <div class="section-head">
+          <div class="eyebrow"><i></i>FAQ</div>
+          <h2 id="faq-heading">Questions, answered.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Does any page data leave my browser?</summary><p>No. Scanning, pagination, preview and export all run locally. There is no server for page data and no analytics. Only license activation/validation with Polar.sh uses the network, and only when you enter a key.</p></details>
+          <details><summary>What counts as a free Pro run?</summary><p>Starting an auto-pagination crawl or exporting an .xlsx workbook uses one of three free Pro runs. Standard CSV, JSON, Markdown and TSV exports are free and do not consume a run.</p></details>
+          <details><summary>How does auto-pagination handle single-page apps?</summary><p>TableScout notices when a next-page click updates the DOM in place instead of reloading. It waits for the new rows, re-extracts the same table or list, and merges unique rows. A full page reload is handled by reinjection.</p></details>
+          <details><summary>Can I choose the Next button myself?</summary><p>Yes. The Auto-paginate section has an optional CSS selector field. Detection also handles rel="next", common Next/Load More text, and pagination containers automatically.</p></details>
+          <details><summary>What if I need to move to another computer?</summary><p>The license allows up to 3 device activations. On the old device, use <em>Deactivate this device</em> in the License section; then activate on the new one. The Customer Portal shows your license and activation usage.</p></details>
+          <details><summary>Does it work on any website?</summary><p>It works on normal http/https pages with tables or repeated card/list structures. Chrome system pages, the Web Store and other extensions are intentionally off-limits. Highly unusual custom widgets may need the manual Next selector.</p></details>
+          <details><summary>Is the Excel file real?</summary><p>Yes. TableScout generates a valid Office Open XML .xlsx entirely in the extension: CRC32, ZIP Store container, workbook, styles and sheet. It opens in Excel, Numbers, LibreOffice and Google Sheets.</p></details>
+          <details><summary>How do refunds work?</summary><p>Contact support through the GitHub issue tracker with your Polar order details. Refunds are handled through Polar/Stripe under the store's refund policy.</p></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Ready to retire the copy-paste ritual?</h2>
+          <p>Start with three free Pro runs. Keep the free exports either way.</p>
+        </div>
+        <a class="btn btn-primary" id="bottom-buy-link" href="#pricing">Get TableScout Pro — $24</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot">
+        <span>© 2026 TableScout · Chrome extension for web data extraction</span>
+        <span>
+          <a href="./privacy-policy.html">Privacy policy</a>
+          <a href="./demo/page1.html">Demo</a>
+          <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">Support</a>
+          <a href="https://github.com/Matsuda681/tablescout" target="_blank" rel="noopener">GitHub</a>
+        </span>
+      </div>
+      <p class="smallprint">TableScout is an independent product and is not affiliated with Google. Chrome is a trademark of Google LLC. Polar.sh and Stripe handle payment processing under their own terms and privacy policies. Screenshots show a local demo catalog created for testing.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+store-assets/raw/
+tests/.tmp-extension/
+tests/.tmp-profile/
+tests/.tmp-assets-profile/
+tests/.tmp-*/
+tests/.artifacts/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+playwright-report/

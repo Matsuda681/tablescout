@@ -1,0 +1,179 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tablescout-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Test, build and attach release
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Unit tests (license API, XLSX, compliance)
+        run: npm run test:unit
+
+      - name: End-to-end extension tests
+        run: xvfb-run -a npm test
+
+      - name: Build and verify store ZIP
+        run: npm run release
+
+      - name: Check tag matches manifest version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          node -e "const m=require('./extension/manifest.json'); if (process.env.GITHUB_REF_NAME !== 'v'+m.version) { console.error('Tag '+process.env.GITHUB_REF_NAME+' != manifest v'+m.version); process.exit(1); }"
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tablescout-extension-zip
+          path: dist/tablescout-v*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create GitHub release with ZIP and store art
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/tablescout-v*.zip store-assets/*.png --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/tablescout-v*.zip store-assets/*.png \
+              --title "TableScout $GITHUB_REF_NAME" --generate-notes
+          fi
+
+  publish:
+    name: Upload and publish to Chrome Web Store
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built ZIP
+        uses: actions/download-artifact@v4
+        with:
+          name: tablescout-extension-zip
+          path: dist
+
+      - name: Check Chrome Web Store secrets
+        id: cws
+        env:
+          CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          ITEM_ID: ${{ secrets.CHROME_ITEM_ID }}
+        run: |
+          if [ -z "$CLIENT_ID" ] || [ -z "$CLIENT_SECRET" ] || [ -z "$REFRESH_TOKEN" ] || [ -z "$PUBLISHER_ID" ] || [ -z "$ITEM_ID" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Chrome Web Store secrets are not configured; ZIP was built and attached to the GitHub release but not uploaded."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Exchange OAuth refresh token
+        if: steps.cws.outputs.ready == 'true'
+        env:
+          CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          RESPONSE=$(curl -fsS -X POST https://oauth2.googleapis.com/token \
+            -d "client_id=$CLIENT_ID" \
+            -d "client_secret=$CLIENT_SECRET" \
+            -d "refresh_token=$REFRESH_TOKEN" \
+            -d "grant_type=refresh_token")
+          TOKEN=$(echo "$RESPONSE" | jq -r '.access_token // empty')
+          if [ -z "$TOKEN" ]; then
+            echo "OAuth token exchange failed:"
+            echo "$RESPONSE" | jq '{error, error_description}' || true
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          echo "CWS_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+
+      - name: Upload package (Chrome Web Store API v2)
+        if: steps.cws.outputs.ready == 'true'
+        env:
+          PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          ITEM_ID: ${{ secrets.CHROME_ITEM_ID }}
+        run: |
+          set -euo pipefail
+          ZIP=$(ls dist/tablescout-v*.zip | head -n 1)
+          echo "Uploading $ZIP"
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $CWS_TOKEN" \
+            -H "Content-Type: application/zip" \
+            --data-binary "@$ZIP" \
+            "https://chromewebstore.googleapis.com/upload/v2/publishers/$PUBLISHER_ID/items/$ITEM_ID:upload?uploadType=media" \
+            | tee dist/upload-response.json | jq .
+
+      - name: Wait for async upload
+        if: steps.cws.outputs.ready == 'true'
+        env:
+          PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          ITEM_ID: ${{ secrets.CHROME_ITEM_ID }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 36); do
+            STATUS=$(curl -fsS \
+              -H "Authorization: Bearer $CWS_TOKEN" \
+              "https://chromewebstore.googleapis.com/v2/publishers/$PUBLISHER_ID/items/$ITEM_ID:fetchStatus")
+            STATE=$(echo "$STATUS" | jq -r '.lastAsyncUploadState // empty')
+            echo "Upload state ($attempt): ${STATE:-unknown}"
+            if [ "$STATE" = "UPLOAD_SUCCEEDED" ]; then
+              echo "$STATUS" | jq .
+              exit 0
+            fi
+            if [ "$STATE" = "UPLOAD_FAILED" ]; then
+              echo "$STATUS" | jq .
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "Timed out waiting for Chrome Web Store upload processing."
+          exit 1
+
+      - name: Submit for review (publish)
+        if: steps.cws.outputs.ready == 'true'
+        env:
+          PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          ITEM_ID: ${{ secrets.CHROME_ITEM_ID }}
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $CWS_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"publishType":"DEFAULT_PUBLISH","blockOnWarnings":false}' \
+            "https://chromewebstore.googleapis.com/v2/publishers/$PUBLISHER_ID/items/$ITEM_ID:publish" \
+            | tee dist/publish-response.json | jq .

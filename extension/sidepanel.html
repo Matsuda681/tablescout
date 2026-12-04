@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>TableScout</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img id="brand-icon" src="icons/icon32.png" width="32" height="32" alt="">
+        <div class="brand-text">
+          <h1>TableScout</h1>
+          <span id="plan-tag" class="tag tag-free">FREE</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="version-pill">v1.0.0</span>
+      </div>
+    </header>
+
+    <div id="trial-banner" class="trial-banner" role="status">
+      <div class="trial-copy">
+        <span id="trial-title" class="trial-title">Free Pro trial</span>
+        <span id="trial-count" class="trial-count">3 of 3 runs left</span>
+        <span id="trial-note" class="trial-note">Auto-pagination &amp; Excel runs</span>
+      </div>
+      <div class="trial-right">
+        <div id="trial-dots" class="trial-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <button id="trial-upgrade" class="link-button" type="button">Upgrade</button>
+      </div>
+    </div>
+
+    <main class="app-main">
+      <section class="card" id="scan-card" aria-labelledby="scan-heading">
+        <div class="section-head">
+          <div class="section-title"><span class="step-dot">1</span><h2 id="scan-heading">Scan this page</h2></div>
+          <button id="refresh-target" class="icon-button" type="button" title="Refresh target tab" aria-label="Refresh target tab">↻</button>
+        </div>
+        <div class="target-box">
+          <span class="target-icon" aria-hidden="true">◎</span>
+          <div class="target-copy">
+            <div id="target-title" class="target-title">Looking for an active page…</div>
+            <div id="target-url" class="target-url">Open any website to begin.</div>
+          </div>
+        </div>
+        <button id="scan-btn" class="button button-primary button-block" type="button">
+          <span class="button-icon" aria-hidden="true">⌕</span>
+          Scan page
+        </button>
+        <p id="scan-status" class="status" aria-live="polite">Tables and repeated lists will be highlighted on the page.</p>
+      </section>
+
+      <section class="card" id="candidates-card" aria-labelledby="candidates-heading" hidden>
+        <div class="section-head">
+          <div class="section-title"><span class="step-dot">2</span><h2 id="candidates-heading">Choose data</h2></div>
+          <span id="candidate-count" class="count-pill">0</span>
+        </div>
+        <p class="hint">Click a card below or click the highlighted area on the page.</p>
+        <div id="candidate-list" class="candidate-list" role="list"></div>
+      </section>
+
+      <section class="card" id="preview-card" aria-labelledby="preview-heading" hidden>
+        <div class="section-head">
+          <div class="section-title"><span class="step-dot">3</span><h2 id="preview-heading">Clean &amp; preview</h2></div>
+          <span id="preview-meta" class="meta-pill">0 rows</span>
+        </div>
+        <div id="column-toggles" class="column-toggles" aria-label="Toggle columns"></div>
+        <div class="options-row">
+          <label class="check-label"><input id="trim-toggle" type="checkbox" checked> Trim spaces</label>
+          <label class="check-label"><input id="dedupe-toggle" type="checkbox" checked> Remove duplicates</label>
+        </div>
+        <div class="table-scroll">
+          <table id="preview-table" class="preview-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="preview-footer" class="preview-footer"></div>
+      </section>
+
+      <section class="card" id="bot-card" aria-labelledby="bot-heading">
+        <div class="section-head">
+          <div class="section-title"><span class="step-dot">4</span><h2 id="bot-heading">Auto-paginate</h2></div>
+          <span class="tag tag-pro">PRO</span>
+        </div>
+        <p class="hint">Follow Next / Load More across pages and merge every row. Human-like 1.5–2.8 s delay.</p>
+        <div class="bot-settings">
+          <label class="field-label" for="max-pages">Max pages
+            <input id="max-pages" class="field-input field-number" type="number" min="2" max="50" value="3" inputmode="numeric">
+          </label>
+        </div>
+        <details class="advanced">
+          <summary>Advanced</summary>
+          <label class="field-label" for="next-selector">Next button CSS selector (optional)</label>
+          <input id="next-selector" class="field-input" type="text" spellcheck="false" placeholder=".pagination a.next" autocomplete="off">
+        </details>
+        <div class="button-row">
+          <button id="bot-start" class="button button-primary" type="button" disabled>Start crawl</button>
+          <button id="bot-stop" class="button button-danger" type="button" disabled>Stop</button>
+        </div>
+        <div id="bot-progress-wrap" class="progress" aria-hidden="true">
+          <div id="bot-progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="bot-status" class="status" aria-live="polite">Select a table or list first.</p>
+      </section>
+
+      <section class="card" id="export-card" aria-labelledby="export-heading">
+        <div class="section-head">
+          <div class="section-title"><span class="step-dot">5</span><h2 id="export-heading">Export</h2></div>
+          <span id="export-meta" class="meta-pill">No data</span>
+        </div>
+        <div class="export-grid">
+          <button class="export-button" type="button" data-export="csv" disabled><strong>CSV</strong><span>Excel-ready BOM</span></button>
+          <button class="export-button" type="button" data-export="json" disabled><strong>JSON</strong><span>Developer-friendly</span></button>
+          <button class="export-button" type="button" data-export="md" disabled><strong>Markdown</strong><span>Docs &amp; notes</span></button>
+          <button class="export-button" type="button" data-export="tsv" disabled><strong>TSV</strong><span>Copy to clipboard</span></button>
+        </div>
+        <button id="xlsx-btn" class="button button-pro button-block" type="button" disabled>
+          Export Excel (.xlsx)
+          <span class="tag tag-pro tag-on-dark">PRO</span>
+        </button>
+        <p class="free-note">CSV, JSON, Markdown and TSV are free forever. No account required.</p>
+      </section>
+
+      <section class="card" id="license-card" aria-labelledby="license-heading">
+        <div class="section-head">
+          <div class="section-title"><span class="step-dot">✦</span><h2 id="license-heading">License</h2></div>
+          <span id="license-badge" class="tag tag-free">FREE</span>
+        </div>
+        <div class="license-state">
+          <strong id="license-status">Free plan</strong>
+          <span id="license-sub">3 free Pro runs included. Free exports stay unlimited.</span>
+        </div>
+        <label class="field-label" for="license-key">License key</label>
+        <div class="license-input-row">
+          <input id="license-key" class="field-input license-input" type="text" autocomplete="off" spellcheck="false" placeholder="TSCOUT-XXXX-XXXX-XXXX">
+          <button id="license-activate" class="button button-secondary" type="button">Activate</button>
+        </div>
+        <p id="license-message" class="status" aria-live="polite"></p>
+        <div class="license-actions">
+          <button id="license-deactivate" class="link-button" type="button" disabled>Deactivate this device</button>
+          <a id="portal-link" class="text-link" href="#" target="_blank" rel="noopener noreferrer">Customer portal ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <a id="privacy-link" href="#" target="_blank" rel="noopener noreferrer">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a id="support-link" href="#" target="_blank" rel="noopener noreferrer">Support</a>
+      <span aria-hidden="true">·</span>
+      <span>No page data leaves your browser.</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <div id="pro-lock" class="modal" role="dialog" aria-modal="true" aria-labelledby="lock-title" hidden>
+      <div class="modal-backdrop" data-close-lock="true"></div>
+      <div class="modal-card">
+        <button id="lock-close" class="modal-close" type="button" aria-label="Close">×</button>
+        <div class="lock-icon" aria-hidden="true">✦</div>
+        <span class="tag tag-pro">TABLESCOUT PRO</span>
+        <h2 id="lock-title">Keep the crawl going</h2>
+        <p id="lock-copy">You’ve used all 3 free Pro runs. Free CSV, JSON, Markdown and TSV exports are still unlimited.</p>
+        <ul class="feature-list">
+          <li>Automatic pagination across unlimited pages</li>
+          <li>Unlimited real .xlsx workbooks</li>
+          <li>One-time payment, lifetime license</li>
+          <li>Activate on up to 3 devices</li>
+        </ul>
+        <a id="lock-checkout" class="button button-pro button-block" href="#" target="_blank" rel="noopener noreferrer">Get TableScout Pro — $24 lifetime</a>
+        <button id="lock-license" class="button button-secondary button-block" type="button">I already have a license key</button>
+        <button id="lock-dismiss" class="link-button modal-dismiss" type="button">Continue with free exports</button>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
