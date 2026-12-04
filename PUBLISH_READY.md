@@ -1,6 +1,6 @@
 # Chrome Web Store Submission Pack — TableScout 1.0.0
 
-Status: **Item created in the Chrome Web Store dashboard as a draft. Polar.sh product, TSCOUT license benefit, and live checkout link are configured.** Only the publisher contact-email verification remains before the "Submit for review" button can be used.
+Status: **Draft item created with listing, images, privacy answers, distribution, and reviewer instructions filled in. Polar product, TSCOUT license benefit, and checkout link exist, but Polar is still in test mode until the account review/KYC is completed.** Remaining actions are account verification steps that only the account owner can perform (Chrome Web Store contact-email link, Polar support-email code, Stripe Identity, and Stripe payout onboarding).
 
 ```text
 Chrome Web Store Publisher ID: 0afc7900-5a77-4ea0-b1f2-8ae2cc643980
@@ -198,10 +198,12 @@ python -c "import zipfile; z=zipfile.ZipFile('dist/tablescout-v1.0.0.zip'); prin
 
 | Blocker | Why it is needed | Resume step |
 |---|---|---|
-| Publisher contact email is unverified | The dashboard requires a verified, public contact address before "Submit for review" is enabled. A verification email was sent to `ymatsu678@gmail.com`. | Open the email from Chrome Web Store, click the verification link, then reply "verified". |
+| Chrome Web Store contact email is unverified | The dashboard requires a verified, public contact address before "Submit for review" is enabled. A verification email was sent to `ymatsu678@gmail.com`. | Open the email from Chrome Web Store, click the verification link, then reply "verified". |
+| Polar support email is unverified | Polar sent a 6-digit code to `ymatsu678@gmail.com`; the code is valid for 30 minutes. | Enter the code in the open Polar dialog (or click Resend), then reply "verified". |
+| Polar owner identity + payout account | Stripe Identity (photo ID + selfie) and Stripe Connect Express payout onboarding are legally required before Polar can accept live payments. Checkout currently shows "TableScout is in test mode / Payments are currently unavailable". | In Polar **Finance → Account**, click **Verify** and **Connect**, complete Stripe's forms, then submit the Polar account for review. |
 | Chrome Web Store API OAuth secrets | Needed only for fully automated future releases via `.github/workflows/release.yml`. The item and publisher IDs are already known. | Create OAuth credentials/refresh token per `AUTO_UPDATE_SETUP.md`, then add the five GitHub secrets. |
 
-The item itself is a draft with all listing copy, images, privacy answers, distribution settings, and reviewer instructions filled in. `extension/config.js` contains the live public Polar values; the checkout link returns HTTP 200. The initial submission still must be clicked manually after email verification.
+The item is a draft with all listing copy, images, privacy answers, distribution settings, and reviewer instructions filled in. Do not submit the Chrome Web Store item for review until the Polar account review is approved and the checkout no longer shows test mode; otherwise reviewers will see an unavailable payment button. The 3 free Pro runs remain fully functional regardless.
 
 ---
 
