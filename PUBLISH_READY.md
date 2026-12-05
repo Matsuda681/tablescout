@@ -1,6 +1,12 @@
 # Chrome Web Store Submission Pack — TableScout 1.0.0
 
-Status: **Draft item created with listing, images, privacy answers, distribution, and reviewer instructions filled in. Polar product, TSCOUT license benefit, and checkout link exist, but Polar is still in test mode until the account review/KYC is completed.** Remaining actions are account verification steps that only the account owner can perform (Chrome Web Store contact-email link, Polar support-email code, Stripe Identity, and Stripe payout onboarding).
+Status: **Submitted to the Chrome Web Store for review on 2026-12-05. Polar account approved; production checkout is live. Auto-publish after approval is enabled.**
+
+- Chrome Web Store status: **審査待ち / In review** (auto-publish after approval)
+- Polar account: **Approved**
+- Checkout: **Production, live** — no test-mode banner, payment form available
+- Contact email: **Verified**
+- Status: Submitted with the 3-run trial, live Polar licensing, screenshots, privacy disclosures, distribution, and reviewer test instructions.
 
 ```text
 Chrome Web Store Publisher ID: 0afc7900-5a77-4ea0-b1f2-8ae2cc643980
@@ -194,23 +200,27 @@ python -c "import zipfile; z=zipfile.ZipFile('dist/tablescout-v1.0.0.zip'); prin
 
 ---
 
-## 7. Submission blockers (external, one step each)
+## 7. Submission status
 
-| Blocker | Why it is needed | Resume step |
-|---|---|---|
-| Chrome Web Store contact email is unverified | The dashboard requires a verified, public contact address before "Submit for review" is enabled. A verification email was sent to `ymatsu678@gmail.com`. | Open the email from Chrome Web Store, click the verification link, then reply "verified". |
-| Polar support email is unverified | Polar sent a 6-digit code to `ymatsu678@gmail.com`; the code is valid for 30 minutes. | Enter the code in the open Polar dialog (or click Resend), then reply "verified". |
-| Polar owner identity + payout account | Stripe Identity (photo ID + selfie) and Stripe Connect Express payout onboarding are legally required before Polar can accept live payments. Checkout currently shows "TableScout is in test mode / Payments are currently unavailable". | In Polar **Finance → Account**, click **Verify** and **Connect**, complete Stripe's forms, then submit the Polar account for review. |
-| Chrome Web Store API OAuth secrets | Needed only for fully automated future releases via `.github/workflows/release.yml`. The item and publisher IDs are already known. | Create OAuth credentials/refresh token per `AUTO_UPDATE_SETUP.md`, then add the five GitHub secrets. |
+| Item | Status |
+|---|---|
+| Chrome Web Store review | **Submitted / pending review.** Auto-publish is enabled, so the listing goes live automatically after Google approves it. |
+| Polar account | **Approved.** Identity verified, payout account connected, support email verified. |
+| Polar checkout | **Live production checkout.** Verified at $24 with no test-mode banner or payment-unavailable error. |
+| Chrome Web Store contact email | **Verified.** |
+| ZIP / package | Uploaded by the dashboard during item creation; version 1.0.0, MV3, manifest at ZIP root. |
+| Future automated releases | The item/publisher IDs are known. Only Chrome Web Store OAuth secrets remain, per `AUTO_UPDATE_SETUP.md`; the first submission was manual because API v2 cannot create items. |
 
-The item is a draft with all listing copy, images, privacy answers, distribution settings, and reviewer instructions filled in. Do not submit the Chrome Web Store item for review until the Polar account review is approved and the checkout no longer shows test mode; otherwise reviewers will see an unavailable payment button. The 3 free Pro runs remain fully functional regardless.
+There are no remaining submission blockers. The only external wait is Google's review. After approval, the store listing will publish automatically. Test the live license flow once with a real or 100%-discount Polar order; the license client and trial logic already pass all automated tests.
 
 ---
 
 ## 8. Post-approval checklist
 
-- [ ] Paste the public Chrome Web Store URL into `docs/index.html` (`free-install-link`, optional hero CTA).
-- [ ] Confirm the live privacy URL returns HTTP 200.
-- [ ] Confirm the Polar checkout and Customer Portal links in `extension/config.js`.
-- [ ] Test a real sandbox license purchase and activate/deactivate on two devices.
-- [ ] Tag the first public release (`v1.0.0`) after the initial manual submission; subsequent releases are automated.
+- [x] Confirm the live privacy URL returns HTTP 200.
+- [x] Confirm the Polar checkout and Customer Portal links.
+- [x] Verify the Chrome Web Store publisher contact email.
+- [x] Polar account approved and production checkout live.
+- [ ] After Google approval, paste the public Chrome Web Store URL into `docs/index.html` (`free-install-link` and hero CTA).
+- [ ] Test a real (or 100%-discount) Polar order and activate/deactivate the license on two devices.
+- [ ] Tag the first public release (`v1.0.0`); subsequent releases are automated.
