@@ -49,10 +49,10 @@
 
   <main class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective date: December 4, 2026 · Last updated: December 4, 2026</p>
+    <p class="updated">Effective date: December 5, 2026 · Last updated: December 5, 2026</p>
 
     <div class="summary">
-      <strong>Short version:</strong> TableScout processes the page you choose entirely in your browser. It has no analytics, no advertising, no accounts, and no server that receives your page data. The only optional network calls are license activation, validation, and deactivation with Polar.sh — and only if you enter a license key.
+      <strong>Short version:</strong> TableScout processes the page you choose entirely in your browser. It has no analytics, advertising, or server that receives your page data. Pro purchases are handled by Polar.sh and Stripe; the developer receives limited order/customer information only to deliver licenses and support. The only network calls made by the extension itself are optional license calls to Polar.
     </div>
 
     <h2>1. Who we are</h2>
@@ -91,35 +91,46 @@
     <p>This information is used solely to activate, validate, or deactivate the license on this device. Validation runs silently at most once every 24 hours. If validation temporarily fails, Pro remains available for a 7-day offline grace period based on the last successful validation. The license key is stored locally in Chrome extension storage, never in source code or a GitHub repository. Polar's handling of data is described in the <a href="https://polar.sh/legal/privacy" target="_blank" rel="noopener">Polar privacy policy</a>.</p>
     <p>You can release your activation at any time with <em>Deactivate this device</em> in the extension, or through the Polar Customer Portal. Uninstalling the extension removes the locally stored key but may not release the activation slot by itself.</p>
 
-    <h2>5. Free trial</h2>
+    <h2>5. Purchases, customer data and service providers</h2>
+    <p>TableScout Pro is sold through <a href="https://polar.sh" target="_blank" rel="noopener">Polar.sh</a>, which acts as merchant of record, with Stripe providing payment processing. When you buy, Polar and Stripe collect information such as your name, email address, billing country and address, tax ID where applicable, payment method details, order/refund history, and may perform identity or tax verification where required. TableScout never receives or stores your full card number.</p>
+    <p>In the Polar dashboard, the TableScout developer can access customer name, email, billing country/address, order and refund status, license key, and related order metadata. We use this only to deliver and activate licenses, provide support and refunds, prevent fraud and chargebacks, meet accounting, tax and legal obligations, and protect the service. We do not sell this information, use it for advertising or profiling, or use it to determine creditworthiness. We do not export customer data unless it is necessary for one of these purposes.</p>
+    <p>Polar and Stripe act under their own terms and privacy policies and may process data in countries other than yours. TableScout is responsible for the information it handles directly, such as support communications and the local extension data described in this policy. Support and order-related information is kept only as long as needed for those purposes and applicable legal/tax retention, then deleted or anonymized. Polar and Stripe describe their own retention periods in their policies.</p>
+    <p>Where a legal basis is required, we rely on performance of the contract (delivering the license), compliance with legal obligations (tax and accounting), and our legitimate interests in support, security and fraud prevention — or your consent where required.</p>
+
+    <h2>6. Free trial</h2>
     <p>TableScout includes three free Pro runs (auto-pagination or Excel export). The remaining count is stored locally. It is not tied to an account, fingerprint, or remote identifier, and we do not receive it.</p>
 
-    <h2>6. Data sharing and sale</h2>
-    <p>We do not sell, rent, trade, or share personal information. TableScout does not transfer page data to third parties. The only third-party service used by the extension is Polar.sh for optional license operations, as described above. We may disclose information if required by law, but we have no server-side store of user page data to disclose.</p>
+    <h2>7. Data sharing and sale</h2>
+    <p>We do not sell, rent, or trade personal information. We share information only with service providers that are necessary to operate TableScout: Polar.sh (merchant of record, checkout, license delivery, tax), Stripe (payment processing), Google (Chrome Web Store, account authentication and the support mailbox), GitHub (source hosting, issue tracking and the product website), and hosting providers for this site. These providers process information under their own privacy policies. We may disclose information if required by law or to protect rights, safety and the service. Page content extracted by the extension is never shared with these providers.</p>
 
-    <h2>7. Chrome Web Store Limited Use</h2>
+    <h2>8. Chrome Web Store Limited Use</h2>
     <p>TableScout's use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Page content is used only to provide the user-facing extraction and export features. It is not used for advertising, profiling, creditworthiness, or sale, and it is not transferred except as necessary to provide the license feature described above.</p>
 
-    <h2>8. Retention and deletion</h2>
+    <h2>9. Retention and deletion</h2>
     <ul>
       <li><strong>Page data and settings:</strong> stored locally until you clear the extension's data or uninstall it.</li>
       <li><strong>Trial count:</strong> stored locally with the extension and removed on uninstall.</li>
-      <li><strong>License key:</strong> stored locally until you deactivate or uninstall. Deactivation also releases the device slot with Polar.</li>
+      <li><strong>License key and activation state:</strong> stored locally until you deactivate or uninstall. Deactivation also releases the device slot with Polar.</li>
+      <li><strong>Customer and order records:</strong> retained by Polar and Stripe under their policies and tax/accounting obligations; the developer keeps support communications only as long as needed for the purposes described above.</li>
       <li><strong>Files you export:</strong> saved wherever you choose on your computer; TableScout does not keep a copy.</li>
     </ul>
-    <p>You can remove all local TableScout data by opening <code>chrome://extensions</code>, selecting TableScout, and choosing <em>Remove</em>. To release a device activation first, use <em>Deactivate this device</em>.</p>
+    <p>You can remove local TableScout data by opening <code>chrome://extensions</code>, selecting TableScout, and choosing <em>Remove</em>. To release a device activation first, use <em>Deactivate this device</em>. For support or order-related data, use the privacy contact described in section 14; some records may be retained where law requires.</p>
 
-    <h2>9. Security</h2>
-    <p>TableScout uses Manifest V3, a strict extension content security policy that allows only locally packaged scripts, and no remote code, eval, or inline scripts. License communication uses HTTPS. No method of transmission or storage is completely secure, but the extension is designed to minimize data exposure by keeping page processing local.</p>
+    <h2>10. Security</h2>
+    <p>TableScout uses Manifest V3, a strict extension content security policy that allows only locally packaged scripts, and no remote code, eval, or inline scripts. License communication uses HTTPS. Page data and the license key are stored in Chrome's local extension storage; they are protected by your operating-system account and Chrome profile, not by application-level encryption. No method of transmission or storage is completely secure, so do not scan or export sensitive personal data on a shared or untrusted device. The developer account is protected with multi-factor authentication, and no API tokens or license keys are stored in the public source repository.</p>
 
-    <h2>10. Children</h2>
-    <p>TableScout is a general productivity tool and is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+    <h2>11. Children</h2>
+    <p>TableScout is a general productivity tool and is not directed to children under 13. We do not knowingly collect personal information from children. If local law sets a higher digital age, that age applies.</p>
 
-    <h2>11. Changes to this policy</h2>
-    <p>If the extension's data practices change, we will update this page and its effective date before the change ships. Material changes will also be noted in the extension's release notes.</p>
+    <h2>12. Changes to this policy</h2>
+    <p>If the extension's or seller's data practices change, we will update this page and its effective date before the change ships. Material changes will also be noted in the extension's release notes or on the product website.</p>
 
-    <h2>12. Contact</h2>
-    <p>Questions about privacy or data handling? Open an issue at <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">github.com/Matsuda681/tablescout/issues</a>.</p>
+    <h2>13. Your privacy rights</h2>
+    <p>Depending on your location (including the EEA, UK, California and Japan), you may have rights to access, correct, delete, restrict or object to processing, request portability, withdraw consent, and lodge a complaint with a supervisory authority. To make a request, email the support address published on the Chrome Web Store listing with the subject “Privacy Request”. Please do not post personal information in public GitHub issues. We may need to verify your identity before responding. Requests about payment or order records may need to be directed to Polar or Stripe, who act as merchant of record and payment processor.</p>
+    <p>California residents have the right to know, delete, correct, and opt out of sale or sharing of personal information. We do not sell personal information or share it for cross-context behavioral advertising. We will not discriminate against you for exercising these rights. Japan residents may request disclosure, correction, addition, deletion, suspension of use, or third-party provision records under the Act on the Protection of Personal Information through the same contact.</p>
+
+    <h2>14. Contact</h2>
+    <p>For privacy questions or requests, use the support email address published on the Chrome Web Store listing. For security vulnerabilities, use the private GitHub Security Advisory channel at <a href="https://github.com/Matsuda681/tablescout/security/advisories/new" target="_blank" rel="noopener">github.com/Matsuda681/tablescout/security/advisories/new</a>; do not disclose vulnerabilities, license keys, or customer data in a public issue.</p>
   </main>
 
   <footer>

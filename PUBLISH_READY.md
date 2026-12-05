@@ -20,6 +20,20 @@ Customer portal:               https://polar.sh/tablescout/portal
 
 Everything needed to finish the submission is below.
 
+## Privacy hardening applied after submission (no package change)
+
+The following changes do **not** alter the ZIP or the submitted store item, so they do not reset the review:
+
+- Expanded `docs/privacy-policy.html` to describe Polar/Stripe customer and order data, processor roles, legal bases, international transfers, retention, data-subject rights, and private contact routing.
+- Added `SECURITY.md` and enabled GitHub private vulnerability reporting.
+- Removed all personal email addresses and token patterns from tracked files; verified no active Polar organization access tokens remain.
+- Confirmed the shipped extension has no page-data network calls, no analytics, and only Polar license API host permissions.
+
+Deferred to a post-approval v1.0.1 (requires a new package submission):
+- Remove the unnecessary `customerEmail` field from local license state and the license panel display.
+- Add an in-panel “Clear cached data” action for scans/crawl state.
+- Revisit the Chrome Web Store data-usage disclosure if the customer email remains locally processed.
+
 ---
 
 ## 1. Store listing copy
