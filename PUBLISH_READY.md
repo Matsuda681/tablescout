@@ -1,13 +1,13 @@
 # Chrome Web Store Submission Pack — TableScout 1.0.0
 
-Status: **Temporarily unpublished (draft) on 2026-12-07 to remove the public home address from the Chrome Web Store listing.** Existing installations continue to work. The store detail page now returns “This item is not available.” Do not republish until the Google Payments business address is replaced and verified; republishing may require review.
+Status: **Direct ZIP distribution is active while the Chrome Web Store listing is paused (draft).** The store page was unpublished to remove the public home address. Downloads are served from GitHub Releases; Pro licenses are sold through Polar.
 
-- Chrome Web Store: **Temporarily unpublished** — the item is a draft; store URL is not publicly available
-- GitHub release: **v1.0.0** — https://github.com/Matsuda681/tablescout/releases/tag/v1.0.0
-- Polar account: **Approved**
-- Checkout: **Production, live** — available to existing users
-- Contact email: **Verified**
-- Status: The public listing was removed to stop displaying the home address. Re-publish after the business-address update.
+- Direct install page: https://matsuda681.github.io/tablescout/download.html
+- Release ZIP: https://github.com/Matsuda681/tablescout/releases/download/v1.0.0/tablescout-v1.0.0.zip
+- SHA-256: `051f04e9915f193ff4313d25ef1abc6f5e84f79b3e02c9f5ed9d65be33054a13`
+- GitHub release: https://github.com/Matsuda681/tablescout/releases/tag/v1.0.0
+- Polar: **Approved**; production checkout live
+- Chrome Web Store: **Paused / draft** — store URL unavailable; no public home address
 
 ```text
 Chrome Web Store Publisher ID: 0afc7900-5a77-4ea0-b1f2-8ae2cc643980
@@ -219,13 +219,13 @@ python -c "import zipfile; z=zipfile.ZipFile('dist/tablescout-v1.0.0.zip'); prin
 
 | Item | Status |
 |---|---|
-| Chrome Web Store review | **Published then temporarily unpublished on 2026-12-07.** The public listing is removed to stop displaying the home address; the item is now a draft. Re-publish after the business-address update. |
+| Chrome Web Store review | **Paused / draft.** The public listing was removed to stop displaying the home address. |
+| Direct distribution | **Active** — GitHub Release ZIP + Polar license checkout. |
 | Store URL | Temporarily unavailable (returns “This item is not available”) |
 | Polar account | **Approved.** Identity verified, payout account connected, support email verified. |
-| Polar checkout | **Live production checkout** for existing users. |
-| Chrome Web Store contact email | **Verified.** |
-| ZIP / package | Version 1.0.0, MV3; manifest at ZIP root. |
-| Future automated releases | The item/publisher IDs are known. Only Chrome Web Store OAuth secrets remain, per `AUTO_UPDATE_SETUP.md`; the first submission was manual because API v2 cannot create items. |
+| Polar checkout | **Live production checkout.** |
+| ZIP / package | v1.0.0, MV3, manifest at ZIP root; SHA-256 published on the install page. |
+| Future automated releases | Chrome Web Store API OAuth secrets remain optional; direct ZIP releases are manually attached to GitHub Releases. |
 
 There are no remaining submission blockers. The only external wait is Google's review. After approval, the store listing will publish automatically. Test the live license flow once with a real or 100%-discount Polar order; the license client and trial logic already pass all automated tests.
 
@@ -238,8 +238,8 @@ There are no remaining submission blockers. The only external wait is Google's r
 - [x] Verify the Chrome Web Store publisher contact email.
 - [x] Polar account approved and production checkout live.
 - [x] Public store listing removed temporarily to hide the home address.
-- [ ] Replace the Google Payments trader address with a verified business/PO-box address.
-- [ ] Republish the Chrome Web Store item after the address change (may require review).
-- [ ] Paste the republished Chrome Web Store URL into `docs/index.html` and re-enable install CTAs.
+- [x] Direct ZIP install page published with GitHub Release download and SHA-256.
+- [x] Polar license checkout remains live.
+- [ ] Optional: replace the Google Payments trader address with a verified business/PO-box address and republish to CWS later.
 - [ ] Test a real (or 100%-discount) Polar order and activate/deactivate the license on two devices. Automated license tests pass; complete one live order when convenient.
 - [x] Tag the first public release (`v1.0.0`); subsequent releases are automated once the Chrome Web Store OAuth secrets are configured.

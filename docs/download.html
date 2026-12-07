@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install TableScout — Direct ZIP download</title>
+  <meta name="description" content="Download TableScout as a ZIP and load it as an unpacked Chrome extension. Pro licenses are handled by Polar.sh.">
+  <link rel="icon" href="./assets/icon128.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#050d18; --card:#0d1c30; --line:#1d3452; --line2:#2a4a70;
+      --text:#eaf2fc; --soft:#a6b8cd; --dim:#7288a3; --teal:#2dd4bf; --violet:#a78bfa; --amber:#fbbf24;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.6;
+      background-image:
+        radial-gradient(800px 420px at 90% -10%,rgba(45,212,191,.11),transparent 65%),
+        radial-gradient(700px 400px at -10% 15%,rgba(139,92,246,.13),transparent 66%),
+        linear-gradient(rgba(148,163,184,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(148,163,184,.025) 1px,transparent 1px);
+      background-size:auto,auto,48px 48px,48px 48px;
+    }
+    a { color:var(--teal); }
+    .wrap { width:min(880px,calc(100% - 40px)); margin:0 auto; }
+    header { border-bottom:1px solid rgba(29,52,82,.8); background:rgba(5,13,24,.86); backdrop-filter:blur(14px); position:sticky; top:0; z-index:5; }
+    .nav { height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:9px; color:var(--text); text-decoration:none; font-weight:800; letter-spacing:-.03em; font-size:17px; }
+    .brand img { width:30px; height:30px; border-radius:8px; }
+    nav a { color:var(--soft); text-decoration:none; font-size:12px; margin-left:16px; }
+    nav a:hover { color:var(--teal); }
+    main { padding:46px 0 54px; }
+    .kicker { color:var(--teal); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:9px 0 10px; font-size:clamp(34px,6vw,52px); line-height:1.02; letter-spacing:-.05em; }
+    .lead { max-width:680px; margin:0 0 22px; color:var(--soft); font-size:15px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 17px; border:1px solid transparent; border-radius:10px; font-size:13px; font-weight:750; text-decoration:none; cursor:pointer; }
+    .primary { background:linear-gradient(180deg,#2dd4bf,#14b8a6); color:#04211d; box-shadow:0 10px 26px rgba(20,184,166,.2); }
+    .secondary { border-color:var(--line2); background:rgba(255,255,255,.04); color:var(--text); }
+    .small { font-size:10.5px; color:var(--dim); }
+    .notice { margin:18px 0 28px; padding:11px 14px; border:1px solid rgba(251,191,36,.35); border-radius:10px; background:rgba(251,191,36,.08); color:#fcd34d; font-size:12px; }
+    .card { margin:18px 0; padding:20px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,rgba(17,34,58,.6),rgba(13,28,48,.94)); }
+    h2 { margin:0 0 8px; font-size:20px; letter-spacing:-.03em; }
+    h3 { margin:16px 0 4px; font-size:14px; }
+    p, li { color:var(--soft); font-size:13px; }
+    ol, ul { padding-left:21px; }
+    li { margin:5px 0; }
+    code { padding:2px 5px; border:1px solid var(--line); border-radius:5px; background:#071322; color:#d8e7fa; font-size:11px; word-break:break-all; }
+    .steps { counter-reset:step; list-style:none; padding:0; }
+    .steps li { position:relative; padding-left:34px; margin:12px 0; }
+    .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:0; display:flex; align-items:center; justify-content:center; width:24px; height:24px; border:1px solid rgba(45,212,191,.35); border-radius:50%; background:rgba(45,212,191,.1); color:var(--teal); font-size:10px; font-weight:800; }
+    .hash { margin-top:10px; padding:12px; border:1px dashed var(--line2); border-radius:9px; background:#06101e; }
+    .hash strong { display:block; color:var(--soft); font-size:10px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:5px; }
+    .tip { border-left:3px solid var(--violet); padding-left:12px; color:var(--dim); font-size:11.5px; }
+    footer { border-top:1px solid var(--line); padding:22px 0 34px; color:var(--dim); font-size:11px; }
+    .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:var(--soft); text-decoration:none; margin-left:12px; }
+    @media (max-width:600px) { .nav nav a:not(:last-child){display:none} .card{padding:15px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><img src="./assets/icon128.png" alt="">TableScout</a>
+      <nav>
+        <a href="./index.html">Product</a>
+        <a href="./demo/page1.html">Demo</a>
+        <a href="./privacy-policy.html">Privacy</a>
+        <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="kicker">Direct distribution · no Chrome Web Store required</div>
+    <h1>Install TableScout<br>from the official ZIP.</h1>
+    <p class="lead">The Chrome Web Store listing is paused while TableScout moves to direct distribution. Download the official ZIP from GitHub Releases, load it as an unpacked extension, and activate Pro with a license key from Polar.</p>
+
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/Matsuda681/tablescout/releases/download/v1.0.0/tablescout-v1.0.0.zip">Download ZIP v1.0.0</a>
+      <a class="btn secondary" href="https://buy.polar.sh/polar_cl_fpJAzW8nmC9wpyYUKpqzRptEgDoVTPPeCCteV0uYDT8">Buy Pro license — $24</a>
+      <a class="btn secondary" href="https://polar.sh/tablescout/portal">Customer portal</a>
+    </div>
+    <p class="small">Latest release page: <a href="https://github.com/Matsuda681/tablescout/releases">github.com/Matsuda681/tablescout/releases</a></p>
+
+    <div class="notice">Chrome Web Store installs are paused. This direct ZIP is intended for users who are comfortable enabling Chrome's Developer mode. Existing Chrome Web Store installations continue to work.</div>
+
+    <section class="card">
+      <h2>Install in 5 steps</h2>
+      <ol class="steps">
+        <li><strong>Download the ZIP</strong> using the button above. Get it only from this page or the official GitHub release.</li>
+        <li><strong>Unzip it</strong> to a permanent folder, for example <code>Documents\TableScout</code>. Keep the folder — Chrome loads it from there.</li>
+        <li>Open <code>chrome://extensions</code> in Chrome.</li>
+        <li>Enable <strong>Developer mode</strong> (top-right), then click <strong>Load unpacked</strong> and select the unzipped folder containing <code>manifest.json</code>.</li>
+        <li>Pin TableScout to the toolbar, open any page, click the icon, and choose <strong>Scan page</strong>.</li>
+      </ol>
+      <p class="tip">If Chrome shows a developer-mode warning, that is expected for unpacked extensions. Do not install a ZIP from any other source.</p>
+    </section>
+
+    <section class="card">
+      <h2>Verify the download</h2>
+      <p>SHA-256 for <code>tablescout-v1.0.0.zip</code>:</p>
+      <div class="hash">
+        <strong>SHA-256</strong>
+        <code>051f04e9915f193ff4313d25ef1abc6f5e84f79b3e02c9f5ed9d65be33054a13</code>
+      </div>
+      <p class="small">Checksum file: <a href="https://github.com/Matsuda681/tablescout/releases/download/v1.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. On Windows: <code>Get-FileHash .\tablescout-v1.0.0.zip -Algorithm SHA256</code>; on macOS/Linux: <code>sha256sum tablescout-v1.0.0.zip</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Pro license and activation</h2>
+      <p>The direct ZIP includes the full extension with a <strong>3-run free Pro trial</strong>. Pro is a one-time $24 license handled by Polar.sh.</p>
+      <ol>
+        <li>Click <strong>Buy Pro license — $24</strong> and complete checkout with Polar.</li>
+        <li>Polar sends the receipt and license key to the email you used at checkout.</li>
+        <li>Open TableScout → <strong>License</strong>, paste the key, and click <strong>Activate</strong>.</li>
+        <li>Activate on up to 3 devices. Deactivate a device from the same section, or use the <a href="https://polar.sh/tablescout/portal">Customer Portal</a>.</li>
+      </ol>
+      <p class="tip">Checkout, payment data, tax handling and license issuance are processed by Polar.sh as merchant of record. TableScout never receives your card number.</p>
+    </section>
+
+    <section class="card">
+      <h2>Updates</h2>
+      <p>Direct ZIP installs do <strong>not</strong> update automatically like Chrome Web Store installs. When a new release is published:</p>
+      <ol>
+        <li>Download the newer ZIP from the <a href="https://github.com/Matsuda681/tablescout/releases">Releases page</a>.</li>
+        <li>Unzip it into the <strong>same folder path</strong> you used before, replacing the old files.</li>
+        <li>Return to <code>chrome://extensions</code> and click the reload icon for TableScout.</li>
+      </ol>
+      <p class="tip">Keep the same folder path so the extension ID and your local license activation remain stable.</p>
+    </section>
+
+    <section class="card">
+      <h2>Privacy and support</h2>
+      <p>Page data stays in your browser. The extension has no analytics, advertising, remote code or page-content server. The only optional network calls are license activation and validation with <code>api.polar.sh</code>.</p>
+      <p>For non-sensitive product questions, use <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">GitHub Issues</a>. For order, license or privacy matters, reply to your Polar receipt or use the <a href="https://polar.sh/tablescout/portal">Customer Portal</a>; do not post personal information publicly. Security issues: <a href="https://github.com/Matsuda681/tablescout/security/advisories/new" target="_blank" rel="noopener">private GitHub advisory</a>.</p>
+      <p><a href="./privacy-policy.html">Read the full privacy policy</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 TableScout · direct distribution</span>
+      <span><a href="./index.html">Product</a><a href="./privacy-policy.html">Privacy</a><a href="https://github.com/Matsuda681/tablescout">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
