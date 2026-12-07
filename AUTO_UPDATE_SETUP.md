@@ -2,7 +2,7 @@
 
 TableScout's `.github/workflows/release.yml` tests, builds, uploads, and submits the extension to the Chrome Web Store whenever a `v*` tag is pushed. Secrets live only in GitHub Actions. Nothing sensitive is written to the repository.
 
-The Chrome Web Store API **cannot create a new store item**. You must create the TableScout item once in the Developer Dashboard. After that, every later version can be uploaded and submitted by CI.
+The Chrome Web Store API **cannot create a new store item**. The TableScout item was created and published manually on 2026-12-07. After that, every later version can be uploaded and submitted by CI once the OAuth secrets below exist.
 
 ---
 

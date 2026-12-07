@@ -1,12 +1,12 @@
 # Chrome Web Store Submission Pack — TableScout 1.0.0
 
-Status: **Submitted to the Chrome Web Store for review on 2026-12-05. Polar account approved; production checkout is live. Auto-publish after approval is enabled.**
+Status: **Published on the Chrome Web Store on 2026-12-07.** Polar account approved and production checkout live; auto-published after review.
 
-- Chrome Web Store status: **審査待ち / In review** (auto-publish after approval)
+- Chrome Web Store: **Published / 一般公開** — https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled
 - Polar account: **Approved**
 - Checkout: **Production, live** — no test-mode banner, payment form available
 - Contact email: **Verified**
-- Status: Submitted with the 3-run trial, live Polar licensing, screenshots, privacy disclosures, distribution, and reviewer test instructions.
+- Status: Published with the 3-run trial, live Polar licensing, screenshots, privacy disclosures, distribution, and reviewer test instructions.
 
 ```text
 Chrome Web Store Publisher ID: 0afc7900-5a77-4ea0-b1f2-8ae2cc643980
@@ -218,11 +218,12 @@ python -c "import zipfile; z=zipfile.ZipFile('dist/tablescout-v1.0.0.zip'); prin
 
 | Item | Status |
 |---|---|
-| Chrome Web Store review | **Submitted / pending review.** Auto-publish is enabled, so the listing goes live automatically after Google approves it. |
+| Chrome Web Store review | **Published / live.** Auto-publish completed after Google approval. |
+| Store URL | https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled |
 | Polar account | **Approved.** Identity verified, payout account connected, support email verified. |
 | Polar checkout | **Live production checkout.** Verified at $24 with no test-mode banner or payment-unavailable error. |
 | Chrome Web Store contact email | **Verified.** |
-| ZIP / package | Uploaded by the dashboard during item creation; version 1.0.0, MV3, manifest at ZIP root. |
+| ZIP / package | Published as version 1.0.0, MV3; manifest at ZIP root. |
 | Future automated releases | The item/publisher IDs are known. Only Chrome Web Store OAuth secrets remain, per `AUTO_UPDATE_SETUP.md`; the first submission was manual because API v2 cannot create items. |
 
 There are no remaining submission blockers. The only external wait is Google's review. After approval, the store listing will publish automatically. Test the live license flow once with a real or 100%-discount Polar order; the license client and trial logic already pass all automated tests.
@@ -235,6 +236,6 @@ There are no remaining submission blockers. The only external wait is Google's r
 - [x] Confirm the Polar checkout and Customer Portal links.
 - [x] Verify the Chrome Web Store publisher contact email.
 - [x] Polar account approved and production checkout live.
-- [ ] After Google approval, paste the public Chrome Web Store URL into `docs/index.html` (`free-install-link` and hero CTA).
-- [ ] Test a real (or 100%-discount) Polar order and activate/deactivate the license on two devices.
-- [ ] Tag the first public release (`v1.0.0`); subsequent releases are automated.
+- [x] After Google approval, paste the public Chrome Web Store URL into `docs/index.html` (`free-install-link` and hero CTA).
+- [ ] Test a real (or 100%-discount) Polar order and activate/deactivate the license on two devices. Automated license tests pass; complete one live order when convenient.
+- [ ] Tag the first public release (`v1.0.0`); subsequent releases are automated once the Chrome Web Store OAuth secrets are configured.
