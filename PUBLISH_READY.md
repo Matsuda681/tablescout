@@ -3,6 +3,7 @@
 Status: **Published on the Chrome Web Store on 2026-12-07.** Polar account approved and production checkout live; auto-published after review.
 
 - Chrome Web Store: **Published / 一般公開** — https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled
+- GitHub release: **v1.0.0** — https://github.com/Matsuda681/tablescout/releases/tag/v1.0.0
 - Polar account: **Approved**
 - Checkout: **Production, live** — no test-mode banner, payment form available
 - Contact email: **Verified**
@@ -238,4 +239,4 @@ There are no remaining submission blockers. The only external wait is Google's r
 - [x] Polar account approved and production checkout live.
 - [x] After Google approval, paste the public Chrome Web Store URL into `docs/index.html` (`free-install-link` and hero CTA).
 - [ ] Test a real (or 100%-discount) Polar order and activate/deactivate the license on two devices. Automated license tests pass; complete one live order when convenient.
-- [ ] Tag the first public release (`v1.0.0`); subsequent releases are automated once the Chrome Web Store OAuth secrets are configured.
+- [x] Tag the first public release (`v1.0.0`); subsequent releases are automated once the Chrome Web Store OAuth secrets are configured.
