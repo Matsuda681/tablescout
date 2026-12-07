@@ -39,6 +39,7 @@
     nav.links { display:flex; align-items:center; gap:24px; }
     nav.links a { color:var(--soft); text-decoration:none; font-size:13.5px; font-weight:600; }
     nav.links a:hover { color:var(--text); }
+    .temporary-notice { width:min(1180px, calc(100% - 48px)); margin:18px auto 0; padding:10px 14px; border:1px solid rgba(251,191,36,.35); border-radius:10px; background:rgba(251,191,36,.08); color:#fcd34d; font-size:12px; line-height:1.5; text-align:center; }
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:11px 20px; border:1px solid transparent; border-radius:11px; font-size:14px; font-weight:750; text-decoration:none; cursor:pointer; transition:filter .15s ease, background .15s ease; }
     .btn:hover { filter:brightness(1.08); }
     .btn-primary { background:linear-gradient(180deg,#2dd4bf,#14b8a6); color:#04211d; box-shadow:0 10px 30px rgba(20,184,166,.22); }
@@ -136,20 +137,24 @@
         <a href="./demo/page1.html">Demo</a>
         <a href="#pricing">Pricing</a>
         <a href="./privacy-policy.html">Privacy</a>
-        <a class="btn btn-primary btn-small" id="nav-install-link" href="https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled" target="_blank" rel="noopener">Add to Chrome</a>
+        <a class="btn btn-secondary btn-small" id="nav-install-link" href="#pricing" aria-disabled="true">Store temporarily unavailable</a>
       </nav>
     </div>
   </header>
+
+  <div class="wrap">
+    <div class="temporary-notice">TableScout is temporarily unpublished while the publisher address is being updated. New Chrome Web Store installs are paused; existing installations continue to work normally. Pro license checkout remains available for existing users.</div>
+  </div>
 
   <main>
     <div class="wrap">
       <section class="hero" aria-labelledby="hero-heading">
         <div>
-          <span class="eyebrow"><i></i>Available now on the Chrome Web Store · Manifest V3</span>
+          <span class="eyebrow"><i></i>Temporarily unpublished · publisher details update in progress</span>
           <h1 id="hero-heading">Any table.<br>Every page.<br><em>One click.</em></h1>
           <p class="lead">TableScout finds the tables and repeating cards on a web page, turns them into a clean column preview, and follows <strong>Next</strong> or <strong>Load More</strong> to collect every row — without copy-paste.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-install-link" href="https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled" target="_blank" rel="noopener">Add to Chrome — Free</a>
+            <span class="btn btn-secondary" aria-disabled="true">Chrome Web Store — temporarily unavailable</span>
             <a class="btn btn-secondary" id="hero-buy-link" href="https://buy.polar.sh/polar_cl_fpJAzW8nmC9wpyYUKpqzRptEgDoVTPPeCCteV0uYDT8">Get Pro — $24 lifetime</a>
           </div>
           <p class="note"><b>3 free Pro runs</b> · CSV, JSON, Markdown &amp; TSV export free forever · No account</p>
@@ -279,8 +284,8 @@
               <li>3 free Pro runs (auto-pagination or Excel)</li>
               <li>No account required</li>
             </ul>
-            <a class="btn btn-primary" id="free-install-link" href="https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled" target="_blank" rel="noopener">Add to Chrome — Free</a>
-            <p class="tiny">Available now on the Chrome Web Store.</p>
+            <span class="btn btn-secondary" aria-disabled="true">Chrome Web Store — updating publisher info</span>
+            <p class="tiny">New installs are paused temporarily. Existing users keep working; the store page will return after the address update.</p>
           </article>
           <article class="plan pro">
             <span class="plan-tag pro-tag">Pro · Lifetime</span>
@@ -337,7 +342,7 @@
       <div class="foot">
         <span>© 2026 TableScout · Chrome extension for web data extraction</span>
         <span>
-          <a href="https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled" target="_blank" rel="noopener">Chrome Web Store</a>
+          <span>Chrome Web Store temporarily unavailable</span>
           <a href="./privacy-policy.html">Privacy policy</a>
           <a href="./demo/page1.html">Demo</a>
           <a href="https://github.com/Matsuda681/tablescout/issues" target="_blank" rel="noopener">Support</a>

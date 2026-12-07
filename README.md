@@ -2,7 +2,7 @@
 
 TableScout is a Manifest V3 Chrome extension that detects web tables and repeating card/list groups, previews them as clean columns, follows pagination (full reloads **and** SPA DOM updates), and exports CSV, JSON, Markdown, TSV, or genuine `.xlsx` files. It is built with vanilla JavaScript and has **no build step inside the extension**.
 
-**Live on the Chrome Web Store:** https://chromewebstore.google.com/detail/jpjkhppfkghdmfdgoinigbjdnnbfnled
+**Temporarily unpublished on the Chrome Web Store** pending a publisher-address update. The v1.0.0 GitHub release and existing installations remain available; new store installs are paused.
 
 - Store build: `dist/tablescout-v1.0.0.zip`
 - Store listing answers: `PUBLISH_READY.md`
